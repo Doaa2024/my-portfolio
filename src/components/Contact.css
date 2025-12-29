@@ -1,0 +1,158 @@
+.contact-section {
+  max-width: 700px;
+  margin: 70px auto;
+  padding: 50px 40px;
+
+  /* Creative background */  background: linear-gradient(
+    165deg,
+    rgb(10, 10, 10),
+    rgba(182, 174, 174, 0.7)
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  /* Only left & right rounded */
+  border-radius: 60px;
+
+  /* Glow all around */
+  box-shadow:
+    0 0 20px rgba(144, 229, 255, 0.25),
+    0 0 20px rgba(144, 229, 255, 0.15);
+
+  text-align: center;
+  color: #f1f1f1;
+
+  /* Smooth entrance feel */
+  animation: fadeUp 0.8s ease forwards;
+}
+
+.contact-title {
+  font-size: 2.2rem;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  color: #96dcff;
+  font-weight: 600;
+  animation: typewriterEffect 4s steps(12, end) forwards infinite;
+  border-right: 3px solid #96dcff;
+  overflow: hidden;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+
+@keyframes typewriterEffect {
+  0% {
+    width: 0;
+    opacity: 0.2;
+    border-right: 3px solid #96dcff;
+  }
+  50% {
+       width: 12ch;
+    opacity: 1;
+    border-right: 3px solid #96dcff;
+  }
+  100% {
+    width:0%;
+    opacity: 1;
+    border-right: 0px solid #96dcff;
+  }
+}
+
+.contact-text {
+  font-size: 1rem;
+  opacity: 0.85;
+  margin-bottom: 30px;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+}
+
+.contact-links a {
+  position: relative; /* REQUIRED for ::before */
+  overflow: hidden;
+  padding: 12px 28px;
+  border-radius: 40px;
+  text-decoration: none;
+  font-weight: 500;
+  color: #a0dfff;
+  border: 1px solid #b5efff;
+  background-color: rgba(113, 118, 121, 0.5);
+
+ display: inline-block;
+  text-align: center;
+  gap: 10px;           /* controls spacing between icon & text */
+  box-shadow: 0 0 10px rgba(144, 229, 255, 0.4);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    color 0.3s ease;
+}
+/* Pseudo-element overlay */
+.contact-links a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: #b5efff;
+
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+
+ 
+}
+
+/* Text stays above overlay */
+.contact-links a span {
+  position: relative;
+  z-index: 100;
+   display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Hover effects */
+.contact-links a:hover::before {
+  transform: scaleX(1);
+}
+
+.contact-links a:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 14px rgba(144, 229, 255, 0.6);
+  color: rgb(110, 110, 110);
+}
+
+
+
+@media (max-width: 788px) {
+  .contact-section {
+    max-width: 100%;
+    margin: 60px 18px;     /* space from screen edges */
+    padding: 32px 20px;
+    border-radius: 30px;  /* smaller radius for mobile */
+  }
+
+  .contact-title {
+    font-size: 1.5rem;
+  }
+
+  .contact-text {
+    font-size: 1rem;
+  }
+
+  .contact-links {
+    gap: 16px;
+  }
+}
+@media (max-width: 600px) {
+
+  .contact-links {
+    flex-direction: column;
+    width: 60%;
+    margin: auto;
+  }
+}

@@ -1,0 +1,102 @@
+
+
+.about {
+  max-width: 800px;       /* limits width for readability */
+  margin: 60px auto;      /* centers the section with top/bottom spacing */
+  padding: 20px;          /* inner spacing */
+  background: rgba(10, 10, 10, 0.7); /* semi-dark background */
+  border-radius: 12px;    /* smooth corners */
+  color: #ffffff;         /* text color */
+  box-shadow: 0 8px 8px #a0dfff; /* subtle depth */
+  font-family: 'Roboto', sans-serif; /* clean modern font */
+  line-height: 1.7;       /* spacing between lines */
+  transition: transform 0.3s ease; /* smooth hover animation */
+}
+.about:hover{  
+    transform: scale(1.05);
+}
+
+.about h2 {
+  font-size: 2rem;
+  width: 9ch;
+  margin-bottom: 13px;
+  color: #ffffff;          /* baby blue accent for title */
+  position: relative;
+  opacity: 0.8;
+}
+
+/* optional underline for title with glowing effect */
+.about h2::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 4px;
+  background: #66CCFF;
+  border-radius: 2px;
+  box-shadow: 0 0 8px rgba(102, 204, 255, 0.7);
+  animation: pulseLine 2s ease-in-out infinite;
+}
+
+@keyframes pulseLine {
+  0% {
+    width: 30%;
+    opacity: 0.6;
+  }
+  50% {
+    width: 100%;
+    opacity: 1;
+  }
+  100% {
+    width: 30%;
+    opacity: 0.6;
+  }
+}
+
+.about p {
+  font-size: 1rem;
+  color: #f0f0f0;
+  margin-top: 5px;
+    margin-bottom: 25px;
+}
+
+.about div p {
+    background: linear-gradient(to right, rgba(20, 20, 20, 0.5), rgba(102, 204, 255, 0.1));
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 10px 0;
+width: 80%;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease;
+    border-left: 2px solid #66CCFF;
+}
+
+.about div p:hover {
+
+  border-left: 11px solid #66CCFF;
+  transform: translateX(3px);
+  box-shadow: 0 4px 4px rgba(102, 204, 255, 0.4);
+}
+
+.about div p .icon {
+  margin-right: 10px;
+  color: #66CCFF;
+  font-size: 1.1rem;
+  vertical-align: middle;
+}
+
+/* responsive adjustments */
+@media (max-width: 868px) {
+  .about {
+    margin: 40px 20px;
+    padding: 15px;
+  }
+
+  .about h2 {
+    font-size: 1.5rem;
+  }
+  .about div p {
+ 
+width: 85%;
+
+}
+}
